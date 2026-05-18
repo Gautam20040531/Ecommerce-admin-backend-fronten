@@ -19,4 +19,5 @@ const getSubCategories = async (categoryName) => {
   }
 };
 
-export default { getSubCategories };
+const subcategoryService = { getSubCategories };
+export default subcategoryService;

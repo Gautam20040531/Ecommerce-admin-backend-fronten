@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Star, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import subcategoryService from "../service/subcategoryService";
 import productService from "../service/productService"; // Import the new service

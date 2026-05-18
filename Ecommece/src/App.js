@@ -1,22 +1,13 @@
 import React, { useEffect } from "react";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-import PhoneAuth from "./Components/Login/OtpLogin";
-import PrivateRoute from "./Components/store/PrivateRoute";
-import Profile from "./Components/Profile";
 import Header from "./Components/Header/Navbar";
 import Footer from "./Components/Footer/Footer";
 import Home from "./Components/pages/Home";
-import FruitsVegetablesComponent from "./Components/shared/SubCategory";
-import ProductDetailScreen from "./Components/home/ProductDetail";
 import { loginSuccess, logout } from "./Components/store/authSlice";
 import { useAppDispatch } from "./Components/hooks/useAppDispatch";
-import CheckoutPage from "./Components/cart/Checkout";
-import PaymentPage from "./Components/cart/Payment";
 import ScrollToTop from "./Components/utils/ScrollTop";
-import CategoriesSub from "./Components/home/Category";
 import About from "./Components/home/About";
-import { Contact } from "lucide-react";
 import ContactUs from "./Components/home/Contact";
 import Shop from "./Components/home/Shop";
 

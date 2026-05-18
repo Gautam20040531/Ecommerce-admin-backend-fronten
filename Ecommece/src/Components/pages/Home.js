@@ -1,4 +1,3 @@
-import Misc from "../lib/data/layout.json";
 import HeroArea from "../home/HeroArea";
 import FeaturedPromo from "../home/FeaturedPromo";
 import CategoriesList from "../home/CategoriesList";
@@ -6,11 +5,6 @@ import DiscountOffers from "../home/DiscountOffers";
 import CustomerReviews from "../home/Testimononial";
 
 const Home = () => {
-  const productItems = Misc.filter((item) => item.type === 77).map((el) => ({
-    data: el.data,
-    objects: el.objects,
-  }));
-
   return (
     <div className="">
       <HeroArea />
