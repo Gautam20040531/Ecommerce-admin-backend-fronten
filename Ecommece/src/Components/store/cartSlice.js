@@ -113,6 +113,45 @@ const cartSlice = createSlice({
         state.cartTotal = calculateTotal(state.cartItems);
       }
     },
+    // ✅ Add item locally (no backend needed)
+    addItemLocally: (state, action) => {
+      const product = action.payload;
+      const existingIndex = state.cartItems.findIndex(
+        (item) =>
+          item._id === product.id ||
+          item.productId === product.id ||
+          item._id === product._id
+      );
+      if (existingIndex >= 0) {
+        state.cartItems[existingIndex].quantity =
+          (state.cartItems[existingIndex].quantity || 1) + 1;
+      } else {
+        state.cartItems.push({
+          _id: product.id || product._id,
+          productId: product.id || product._id,
+          name: product.name,
+          price: parseFloat(String(product.price).replace(/[^0-9.]/g, "")) || 0,
+          image: product.image,
+          quantity: 1,
+        });
+      }
+      state.cartTotal = calculateTotal(state.cartItems);
+    },
+    // ✅ Remove item locally (no backend needed)
+    removeItemLocally: (state, action) => {
+      const productId = action.payload;
+      const existingIndex = state.cartItems.findIndex(
+        (item) => item._id === productId || item.productId === productId
+      );
+      if (existingIndex >= 0) {
+        if (state.cartItems[existingIndex].quantity > 1) {
+          state.cartItems[existingIndex].quantity -= 1;
+        } else {
+          state.cartItems.splice(existingIndex, 1);
+        }
+        state.cartTotal = calculateTotal(state.cartItems);
+      }
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -235,5 +274,5 @@ const cartSlice = createSlice({
 });
 
 // ✅ Export actions & reducer
-export const { clearCart, updateCartItemLocally } = cartSlice.actions;
+export const { clearCart, updateCartItemLocally, addItemLocally, removeItemLocally } = cartSlice.actions;
 export default cartSlice.reducer;

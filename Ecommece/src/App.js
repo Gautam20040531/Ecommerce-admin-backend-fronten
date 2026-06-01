@@ -10,6 +10,7 @@ import ScrollToTop from "./Components/utils/ScrollTop";
 import About from "./Components/home/About";
 import ContactUs from "./Components/home/Contact";
 import Shop from "./Components/home/Shop";
+import CheckoutPage from "./Components/cart/Checkout";
 
 // ✅ Utility to get JWT expiry
 function getTokenExpiry(token) {
@@ -86,6 +87,7 @@ export default function App() {
         <Route path="/About" element={<About />} />
         <Route path="/Contact" element={<ContactUs />} />
         <Route path="/shop" element={<Shop />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
 
         {/* Default fallback */}
         <Route path="*" element={<Home />} />

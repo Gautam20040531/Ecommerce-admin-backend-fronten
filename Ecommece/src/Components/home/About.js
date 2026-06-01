@@ -48,7 +48,7 @@ export default function AboutUs() {
             </div>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            About DesiKrishi
+            About Organica
           </h1>
           <p className="text-lg sm:text-xl text-lime-50 max-w-3xl mx-auto">
             Better Farming, Better Future
@@ -69,7 +69,7 @@ export default function AboutUs() {
               <div className="space-y-4 text-gray-600 text-base sm:text-lg leading-relaxed">
                 <p>
                   <span className="font-semibold text-gray-900">
-                    DesiKrishi Agro Industries Pvt. Ltd.
+                    Organica Agro Industries Pvt. Ltd.
                   </span>{" "}
                   is a forward-thinking agribusiness dedicated to promoting
                   organic and sustainable farming for a healthier and greener
@@ -82,7 +82,7 @@ export default function AboutUs() {
                   growers alike.
                 </p>
                 <p>
-                  At DesiKrishi, we believe that healthy living begins with
+                  At Organica, we believe that healthy living begins with
                   homegrown food. Through our home garden kits, organic
                   fertilizers, and easy-to-use growing solutions, we encourage
                   individuals and families to grow their own fresh,
@@ -151,7 +151,7 @@ export default function AboutUs() {
               Leadership Team
             </h2>
             <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-              Meet the visionaries behind DesiKrishi's success
+              Meet the visionaries behind Organica's success
             </p>
           </div>
 
@@ -204,7 +204,7 @@ export default function AboutUs() {
                       Office Address
                     </h3>
                     <p className="text-lime-50 leading-relaxed">
-                      DesiKrishi Agro Industries Pvt. Ltd.
+                      Organica Agro Industries Pvt. Ltd.
                       <br />
                       Onda Cinema Road, Onda, Bankura,
                       <br />
@@ -277,7 +277,7 @@ export default function AboutUs() {
             Join Us in Building a Sustainable Future
           </h2>
           <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
-            Whether you're a farmer, entrepreneur, or home gardener, DesiKrishi
+            Whether you're a farmer, entrepreneur, or home gardener, Organica
             has the right solutions for you.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

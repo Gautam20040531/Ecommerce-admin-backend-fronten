@@ -1,7 +1,26 @@
 import React from "react";
-import { Star } from "lucide-react";
+import { Star, ShoppingCart, Plus, Minus } from "lucide-react";
+import { useSelector, useDispatch } from "react-redux";
+import { addItemLocally, removeItemLocally } from "../store/cartSlice";
 
 export default function BestSellingProducts() {
+  const dispatch = useDispatch();
+  const { cartItems } = useSelector((state) => state.cart);
+
+  const getCartQty = (productId) => {
+    const item = cartItems.find(
+      (i) => i._id === productId || i.productId === productId
+    );
+    return item ? item.quantity : 0;
+  };
+
+  const handleAddToCart = (product) => {
+    dispatch(addItemLocally(product));
+  };
+
+  const handleRemoveFromCart = (productId) => {
+    dispatch(removeItemLocally(productId));
+  };
   const products = [
     {
       id: 1,
@@ -9,7 +28,7 @@ export default function BestSellingProducts() {
       brand: "Organic",
       price: "₹299",
       image:
-        "https://images.unsplash.com/photo-1596040033229-a0b3b4e5e4e6?w=300&h=300&fit=crop",
+        "https://loremflickr.com/300/300/pepper?lock=1",
       rating: 4.5,
     },
     {
@@ -18,7 +37,7 @@ export default function BestSellingProducts() {
       brand: "Premium",
       price: "₹899",
       image:
-        "https://images.unsplash.com/photo-1601024445121-e5b82f020549?w=300&h=300&fit=crop",
+        "https://loremflickr.com/300/300/saffron?lock=2",
       rating: 5,
     },
     {
@@ -27,7 +46,7 @@ export default function BestSellingProducts() {
       brand: "Organic",
       price: "₹199",
       image:
-        "https://images.unsplash.com/photo-1615485500834-bc10199bc768?w=300&h=300&fit=crop",
+        "https://loremflickr.com/300/300/turmeric?lock=3",
       rating: 4,
     },
     {
@@ -36,7 +55,7 @@ export default function BestSellingProducts() {
       brand: "Organic",
       price: "₹249",
       image:
-        "https://images.unsplash.com/photo-1583380916472-7e51f7c7e8dc?w=300&h=300&fit=crop",
+        "https://loremflickr.com/300/300/chili?lock=4",
       rating: 4.5,
     },
     {
@@ -45,7 +64,7 @@ export default function BestSellingProducts() {
       brand: "Premium",
       price: "₹349",
       image:
-        "https://images.unsplash.com/photo-1612093687321-753c55ab0e6a?w=300&h=300&fit=crop",
+        "https://loremflickr.com/300/300/spices?lock=5",
       rating: 4.5,
     },
     {
@@ -54,7 +73,7 @@ export default function BestSellingProducts() {
       brand: "Pure",
       price: "₹1299",
       image:
-        "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=300&h=300&fit=crop",
+        "https://loremflickr.com/300/300/herb?lock=6",
       rating: 5,
     },
   ];
@@ -119,9 +138,33 @@ export default function BestSellingProducts() {
                 </p>
 
                 {/* Add to Cart Button */}
-                <button className="w-full bg-lime-600 hover:bg-lime-700 text-white font-semibold py-2 px-4 rounded-md transition-colors duration-200">
-                  Add to Cart
-                </button>
+                {getCartQty(product.id) > 0 ? (
+                  <div className="flex items-center justify-center space-x-3">
+                    <button
+                      onClick={() => handleRemoveFromCart(product.id)}
+                      className="w-9 h-9 flex items-center justify-center bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full transition-colors duration-200"
+                    >
+                      <Minus className="w-4 h-4" />
+                    </button>
+                    <span className="text-lg font-bold text-gray-800 min-w-[24px] text-center">
+                      {getCartQty(product.id)}
+                    </span>
+                    <button
+                      onClick={() => handleAddToCart(product)}
+                      className="w-9 h-9 flex items-center justify-center bg-lime-600 hover:bg-lime-700 text-white rounded-full transition-colors duration-200"
+                    >
+                      <Plus className="w-4 h-4" />
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => handleAddToCart(product)}
+                    className="w-full bg-lime-600 hover:bg-lime-700 text-white font-semibold py-2 px-4 rounded-md transition-colors duration-200 flex items-center justify-center space-x-2"
+                  >
+                    <ShoppingCart className="w-4 h-4" />
+                    <span>Add to Cart</span>
+                  </button>
+                )}
               </div>
             </div>
           ))}

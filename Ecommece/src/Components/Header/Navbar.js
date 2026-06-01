@@ -1,12 +1,17 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { ShoppingCart, User, Menu, X } from "lucide-react";
+import { ShoppingCart, User, Menu, X, Plus, Minus, Trash2 } from "lucide-react";
+import { useSelector, useDispatch } from "react-redux";
+import { addItemLocally, removeItemLocally } from "../store/cartSlice";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { cartItems, cartTotal } = useSelector((state) => state.cart);
+  const totalQty = cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0);
 
   const isActive = (path) => {
     return location.pathname === path;
@@ -68,7 +73,7 @@ export default function Navbar() {
               </div>
               <div className="flex flex-col">
                 <span className="text-xl sm:text-2xl font-bold text-gray-800">
-                  DESI<span className="text-lime-500">KRISHI</span>
+                  ORGA<span className="text-lime-500">NICA</span>
                 </span>
                 <span className="text-[10px] sm:text-xs text-gray-600 tracking-wider">
                   ORGANIC LIFESTYLE
@@ -120,7 +125,7 @@ export default function Navbar() {
             <div className="flex items-center space-x-2 sm:space-x-4">
               {/* Cart Price */}
               <span className="hidden sm:block text-gray-700 font-medium">
-                ₹0.00
+                ₹{cartTotal.toFixed(2)}
               </span>
 
               {/* Cart Icon with Badge */}
@@ -130,7 +135,7 @@ export default function Navbar() {
               >
                 <ShoppingCart className="w-5 h-5 sm:w-6 sm:h-6 text-gray-700" />
                 <span className="absolute -top-1 -right-1 bg-lime-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
-                  0
+                  {totalQty}
                 </span>
               </button>
 
@@ -238,22 +243,55 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Cart Content - Empty State */}
-        <div className="flex flex-col items-center justify-center h-[calc(100%-180px)] p-6">
-          <ShoppingCart className="w-24 h-24 text-gray-300 mb-4" />
-          <p className="text-gray-500 text-center">No products in the cart.</p>
+        {/* Cart Content */}
+        <div className="overflow-y-auto h-[calc(100%-180px)] p-6">
+          {cartItems.length === 0 ? (
+            <div className="flex flex-col items-center justify-center h-full">
+              <ShoppingCart className="w-24 h-24 text-gray-300 mb-4" />
+              <p className="text-gray-500 text-center">No products in the cart.</p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {cartItems.map((item) => (
+                <div key={item._id} className="flex items-center space-x-4 bg-gray-50 rounded-lg p-3">
+                  {item.image && (
+                    <img src={item.image} alt={item.name} className="w-16 h-16 rounded-lg object-cover flex-shrink-0" />
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold text-gray-800 truncate">{item.name}</p>
+                    <p className="text-sm text-lime-600 font-medium">₹{(item.price * item.quantity).toFixed(2)}</p>
+                    <div className="flex items-center space-x-2 mt-1">
+                      <button onClick={() => dispatch(removeItemLocally(item._id))} className="w-6 h-6 flex items-center justify-center bg-gray-200 hover:bg-gray-300 rounded-full transition-colors">
+                        {item.quantity === 1 ? <Trash2 className="w-3 h-3 text-red-500" /> : <Minus className="w-3 h-3" />}
+                      </button>
+                      <span className="text-sm font-bold min-w-[20px] text-center">{item.quantity}</span>
+                      <button onClick={() => dispatch(addItemLocally(item))} className="w-6 h-6 flex items-center justify-center bg-lime-600 hover:bg-lime-700 text-white rounded-full transition-colors">
+                        <Plus className="w-3 h-3" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Cart Footer */}
         <div className="absolute bottom-0 left-0 right-0 p-6 border-t border-gray-200 bg-white">
+          {cartItems.length > 0 && (
+            <div className="flex justify-between mb-3">
+              <span className="text-gray-600 font-medium">Total:</span>
+              <span className="text-xl font-bold text-gray-800">₹{cartTotal.toFixed(2)}</span>
+            </div>
+          )}
           <button
             onClick={() => {
               setIsCartOpen(false);
-              handleNavigation("/shop");
+              handleNavigation(cartItems.length > 0 ? "/checkout" : "/shop");
             }}
             className="w-full bg-lime-600 hover:bg-lime-700 text-white font-semibold py-4 rounded-lg transition-colors uppercase"
           >
-            Continue Shopping
+            {cartItems.length > 0 ? "Checkout" : "Continue Shopping"}
           </button>
         </div>
       </div>

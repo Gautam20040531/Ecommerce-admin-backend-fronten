@@ -13,7 +13,7 @@ export default function ContactUs() {
 
   const faqs = [
     {
-      question: "What products does DesiKrishi offer?",
+      question: "What products does Organica offer?",
       answer:
         "We offer organic fertilizers, home garden kits, protected farming solutions, integrated pest management products, and eco-friendly agricultural inputs for sustainable farming.",
     },
@@ -204,7 +204,7 @@ export default function ContactUs() {
               allowFullScreen=""
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="DesiKrishi Location Map"
+              title="Organica Location Map"
               className="w-full h-full"
             />
           </div>

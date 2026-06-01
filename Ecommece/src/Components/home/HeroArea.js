@@ -54,9 +54,9 @@ export default function HeroSection() {
               {/* Main Product Display */}
               <div className="relative z-10">
                 <img
-                  src="https://images.unsplash.com/photo-1599909533730-f4321b94686f?w=600&q=80"
+                  src="https://loremflickr.com/600/600/organic?lock=10"
                   alt="Organic Products"
-                  className="w-full h-auto drop-shadow-2xl"
+                  className="w-full h-auto drop-shadow-2xl rounded-2xl aspect-square object-cover"
                 />
               </div>
 
@@ -67,9 +67,9 @@ export default function HeroSection() {
                   <div className="transform -translate-x-8 -translate-y-8">
                     <div className="bg-white rounded-lg shadow-xl p-2 w-32 sm:w-40">
                       <img
-                        src="https://images.unsplash.com/photo-1599909533730-f4321b94686f?w=200&q=80"
+                        src="https://loremflickr.com/200/200/beans?lock=1"
                         alt="Rajma"
-                        className="w-full h-auto rounded"
+                        className="w-full h-auto rounded aspect-square object-cover"
                       />
                     </div>
                   </div>
@@ -78,9 +78,9 @@ export default function HeroSection() {
                   <div className="transform translate-x-8 -translate-y-4">
                     <div className="bg-white rounded-lg shadow-xl p-2 w-32 sm:w-40">
                       <img
-                        src="https://images.unsplash.com/photo-1615485500834-bc10199bc964?w=200&q=80"
+                        src="https://loremflickr.com/200/200/spice?lock=2"
                         alt="Turmeric Powder"
-                        className="w-full h-auto rounded"
+                        className="w-full h-auto rounded aspect-square object-cover"
                       />
                     </div>
                   </div>
@@ -89,9 +89,9 @@ export default function HeroSection() {
                   <div className="col-span-2 flex justify-center transform translate-y-4">
                     <div className="bg-white rounded-lg shadow-xl p-2 w-36 sm:w-44">
                       <img
-                        src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=200&q=80"
+                        src="https://loremflickr.com/200/200/nuts?lock=3"
                         alt="Cashews"
-                        className="w-full h-auto rounded"
+                        className="w-full h-auto rounded aspect-square object-cover"
                       />
                     </div>
                   </div>
@@ -100,9 +100,9 @@ export default function HeroSection() {
                   <div className="transform -translate-x-6 translate-y-12">
                     <div className="bg-white rounded-lg shadow-xl p-2 w-28 sm:w-36">
                       <img
-                        src="https://images.unsplash.com/photo-1599909533730-f4321b94686f?w=200&q=80"
+                        src="https://loremflickr.com/200/200/spice?lock=4"
                         alt="Black Pepper"
-                        className="w-full h-auto rounded"
+                        className="w-full h-auto rounded aspect-square object-cover"
                       />
                     </div>
                   </div>
@@ -112,17 +112,17 @@ export default function HeroSection() {
               {/* Scattered Ingredients */}
               <div className="absolute bottom-0 left-0 w-24 h-24 sm:w-32 sm:h-32">
                 <img
-                  src="https://images.unsplash.com/photo-1599909533730-f4321b94686f?w=150&q=80"
+                  src="https://loremflickr.com/150/150/spice?lock=5"
                   alt="Spices"
-                  className="w-full h-full object-cover rounded-full opacity-80"
+                  className="w-full h-full object-cover rounded-full opacity-80 aspect-square"
                 />
               </div>
 
               <div className="absolute bottom-10 right-0 w-28 h-28 sm:w-36 sm:h-36">
                 <img
-                  src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=150&q=80"
+                  src="https://loremflickr.com/150/150/nuts?lock=6"
                   alt="Cashews"
-                  className="w-full h-full object-cover opacity-80"
+                  className="w-full h-full object-cover opacity-80 rounded-full aspect-square"
                 />
               </div>
             </div>
@@ -159,7 +159,7 @@ export default function HeroSection() {
             <p className="text-gray-600 text-base sm:text-lg lg:text-xl mb-8 max-w-xl mx-auto lg:mx-0">
               Discover our premium range of organic products - from fresh spices
               to natural fertilizers. Embrace sustainable living with
-              DesiKrishi.
+              Organica.
             </p>
 
             {/* CTA Button */}
