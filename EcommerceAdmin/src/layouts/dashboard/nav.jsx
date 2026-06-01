@@ -80,9 +80,10 @@ export default function Nav({ openNav, onCloseNav }) {
         />
 
         <Box sx={{ textAlign: 'center' }}>
-          <Typography variant="h6">Ecommerce -minute Delievery Solution</Typography>
-
-          
+          <Typography variant="h6" sx={{ color: 'text.primary', mb: 1 }}>Organica</Typography>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            15-Minute Fresh Delivery Dashboard
+          </Typography>
         </Box>
 
         

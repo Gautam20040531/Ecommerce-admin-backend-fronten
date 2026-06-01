@@ -59,6 +59,11 @@ export function overrides(theme) {
     },
     MuiButton: {
       styleOverrides: {
+        root: {
+          borderRadius: Number(theme.shape.borderRadius) * 1.5,
+          textTransform: 'none',
+          fontWeight: 600,
+        },
         containedInherit: {
           color: theme.palette.common.white,
           backgroundColor: theme.palette.grey[800],
@@ -76,9 +81,10 @@ export function overrides(theme) {
       styleOverrides: {
         root: {
           boxShadow: theme.customShadows.card,
-          borderRadius: Number(theme.shape.borderRadius) * 2,
+          borderRadius: Number(theme.shape.borderRadius) * 3, // Softer, more premium corners
           position: 'relative',
           zIndex: 0, // Fix Safari overflow: hidden with border radius
+          backgroundImage: 'none',
         },
       },
     },

@@ -74,50 +74,50 @@ export default function AppView() {
           />
         </Grid>
 
-        {/* Placeholder for Bug Reports or another metric */}
+        {/* Total Orders */}
         <Grid xs={12} sm={6} md={3}>
           <AppWidgetSummary
-            title="Bug Reports"
-            total={234}
-            color="error"
+            title="Total Orders"
+            total={1248}
+            color="secondary"
             icon={<img alt="icon" src="/assets/icons/glass/ic_glass_message.png" />}
           />
         </Grid>
 
-        {/* Example charts (can replace later with real analytics) */}
+        {/* E-commerce specific charts */}
         <Grid xs={12} md={6} lg={8}>
           <AppWebsiteVisits
-            title="Website Visits"
-            subheader="(+43%) than last year"
+            title="Sales Overview"
+            subheader="(+12%) than last year"
             chart={{
               labels: [
-                "01/01/2003",
-                "02/01/2003",
-                "03/01/2003",
-                "04/01/2003",
-                "05/01/2003",
-                "06/01/2003",
-                "07/01/2003",
-                "08/01/2003",
-                "09/01/2003",
-                "10/01/2003",
-                "11/01/2003",
+                "01/01/2023",
+                "02/01/2023",
+                "03/01/2023",
+                "04/01/2023",
+                "05/01/2023",
+                "06/01/2023",
+                "07/01/2023",
+                "08/01/2023",
+                "09/01/2023",
+                "10/01/2023",
+                "11/01/2023",
               ],
               series: [
                 {
-                  name: "Team A",
+                  name: "Spices",
                   type: "column",
                   fill: "solid",
                   data: [23, 11, 22, 27, 13, 22, 37, 21, 44, 22, 30],
                 },
                 {
-                  name: "Team B",
+                  name: "Herbs",
                   type: "area",
                   fill: "gradient",
                   data: [44, 55, 41, 67, 22, 43, 21, 41, 56, 27, 43],
                 },
                 {
-                  name: "Team C",
+                  name: "Supplements",
                   type: "line",
                   fill: "solid",
                   data: [30, 25, 36, 30, 45, 35, 64, 52, 59, 36, 39],
@@ -129,13 +129,13 @@ export default function AppView() {
 
         <Grid xs={12} md={6} lg={4}>
           <AppCurrentVisits
-            title="Current Visits"
+            title="Sales by Category"
             chart={{
               series: [
-                { label: "America", value: 4344 },
-                { label: "Asia", value: 5435 },
-                { label: "Europe", value: 1443 },
-                { label: "Africa", value: 4443 },
+                { label: "Whole Spices", value: 4344 },
+                { label: "Powdered Spices", value: 5435 },
+                { label: "Ayurvedic Herbs", value: 1443 },
+                { label: "Oils & Extracts", value: 4443 },
               ],
             }}
           />
@@ -143,53 +143,81 @@ export default function AppView() {
 
         <Grid xs={12} md={6} lg={8}>
           <AppConversionRates
-            title="Conversion Rates"
-            subheader="(+43%) than last year"
+            title="Top Selling Regions"
+            subheader="(+8%) than last year"
             chart={{
               series: [
-                { label: "Italy", value: 400 },
-                { label: "Japan", value: 430 },
-                { label: "China", value: 448 },
-                { label: "Canada", value: 470 },
-                { label: "France", value: 540 },
-                { label: "Germany", value: 580 },
-                { label: "South Korea", value: 690 },
-                { label: "Netherlands", value: 1100 },
-                { label: "United States", value: 1200 },
-                { label: "United Kingdom", value: 1380 },
+                { label: "Maharashtra", value: 400 },
+                { label: "Karnataka", value: 430 },
+                { label: "Delhi", value: 448 },
+                { label: "Gujarat", value: 470 },
+                { label: "Tamil Nadu", value: 540 },
+                { label: "Kerala", value: 580 },
+                { label: "West Bengal", value: 690 },
+                { label: "Rajasthan", value: 1100 },
+                { label: "Uttar Pradesh", value: 1200 },
+                { label: "Punjab", value: 1380 },
               ],
             }}
           />
         </Grid>
 
         <Grid xs={12} md={6} lg={4}>
-          <AppCurrentSubject
-            title="Current Subject"
-            chart={{
-              categories: [
-                "English",
-                "History",
-                "Physics",
-                "Geography",
-                "Chinese",
-                "Math",
-              ],
-              series: [
-                { name: "Series 1", data: [80, 50, 30, 40, 100, 20] },
-                { name: "Series 2", data: [20, 30, 40, 80, 20, 80] },
-                { name: "Series 3", data: [44, 76, 78, 13, 43, 10] },
-              ],
-            }}
+          <AppOrderTimeline
+            title="Order Timeline"
+            list={[
+              { id: '1', title: 'Order #3928 placed', type: 'order1', time: faker.date.recent() },
+              { id: '2', title: 'Payment received for Order #3927', type: 'order2', time: faker.date.recent() },
+              { id: '3', title: 'Order #3926 shipped', type: 'order3', time: faker.date.recent() },
+              { id: '4', title: 'New Customer Registered', type: 'order4', time: faker.date.recent() },
+              { id: '5', title: 'Order #3925 delivered', type: 'order5', time: faker.date.recent() },
+            ]}
           />
         </Grid>
 
-        
+        <Grid xs={12} md={6} lg={8}>
+          <AppNewsUpdate
+            title="Recently Added Products"
+            list={[
+              {
+                id: '1',
+                title: 'Organic Turmeric Powder (500g)',
+                description: 'Freshly ground organic turmeric from Kerala.',
+                image: 'https://loremflickr.com/300/300/turmeric?lock=1',
+                postedAt: faker.date.recent(),
+              },
+              {
+                id: '2',
+                title: 'Premium Kashmiri Saffron (2g)',
+                description: 'Grade A Saffron strands for premium cooking.',
+                image: 'https://loremflickr.com/300/300/saffron?lock=2',
+                postedAt: faker.date.recent(),
+              },
+              {
+                id: '3',
+                title: 'Whole Black Pepper (1kg)',
+                description: 'Bold, spicy black pepper from the Malabar coast.',
+                image: 'https://loremflickr.com/300/300/pepper?lock=3',
+                postedAt: faker.date.recent(),
+              },
+              {
+                id: '4',
+                title: 'Ayurvedic Ashwagandha Root',
+                description: 'Natural stress relief and immunity booster.',
+                image: 'https://loremflickr.com/300/300/herb?lock=4',
+                postedAt: faker.date.recent(),
+              },
+              {
+                id: '5',
+                title: 'Cold Pressed Coconut Oil',
+                description: '100% pure cold-pressed coconut oil for cooking and skin.',
+                image: 'https://loremflickr.com/300/300/oil?lock=5',
+                postedAt: faker.date.recent(),
+              },
+            ]}
+          />
+        </Grid>
 
-        
-
-        
-
-        
       </Grid>
     </Container>
   );
